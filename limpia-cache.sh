@@ -3,11 +3,11 @@
 # las mueve a una carpeta de cuarentena (~/Cuarentena-Mac) de donde se pueden regresar.
 #
 # Uso:
-#   ./limpia-cache.sh                   Solo muestra. No cambia nada.
-#   ./limpia-cache.sh --aplicar         Pregunta una por una y mueve las que digas que sí.
-#   ./limpia-cache.sh --min 500         Solo considera cachés de 500 MB o más (por defecto 100).
-#   ./limpia-cache.sh --solo Spotify    Solo considera cachés cuyo nombre contenga "Spotify".
-#   ./limpia-cache.sh --aplicar --si    Mueve todas sin preguntar (úsalo con cuidado).
+#   zsh limpia-cache.sh                   Solo muestra. No cambia nada.
+#   zsh limpia-cache.sh --aplicar         Pregunta una por una y mueve las que digas que sí.
+#   zsh limpia-cache.sh --min 500         Solo considera cachés de 500 MB o más (por defecto 100).
+#   zsh limpia-cache.sh --solo Spotify    Solo considera cachés cuyo nombre contenga "Spotify".
+#   zsh limpia-cache.sh --aplicar --si    Mueve todas sin preguntar (úsalo con cuidado).
 #
 # Las apps vuelven a crear su caché cuando la necesitan. Cierra las apps antes de limpiar.
 
@@ -68,7 +68,7 @@ echo "  Total: $(tam $total)"
 if (( ! aplicar )); then
   echo
   echo "Esto fue solo una revisión, no se movió nada."
-  echo "Para liberar espacio: ./limpia-cache.sh --aplicar"
+  echo "Para liberar espacio: zsh limpia-cache.sh --aplicar"
   exit 0
 fi
 
@@ -106,4 +106,4 @@ echo "  ${CUARENTENA/#$HOME/$TILDE}"
 echo
 echo "• Usa tu Mac normal unos días. Si todo va bien, arrastra esa carpeta a la Papelera y vacíala:"
 echo "  ahí se libera el espacio."
-echo "• Si algo falla, regrésalo todo: ./deshacer.sh \"$CUARENTENA\""
+echo "• Si algo falla, regrésalo todo: zsh deshacer.sh \"$CUARENTENA\""
