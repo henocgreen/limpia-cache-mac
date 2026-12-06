@@ -1,0 +1,18 @@
+# Prueba el script en una Mac real de GitHub: revisar, limpiar una caché de prueba y deshacer.
+name: probar
+on: [push, pull_request]
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisión (no cambia nada)
+        run: zsh limpia-cache.sh --min 1
+      - name: Limpiar una caché de prueba y deshacer
+        run: |
+          mkdir -p ~/Library/Caches/prueba-ci
+          dd if=/dev/zero of=~/Library/Caches/prueba-ci/relleno bs=1m count=150
+          zsh limpia-cache.sh --aplicar --si --solo prueba-ci
+          test ! -e ~/Library/Caches/prueba-ci
+          zsh deshacer.sh ~/Cuarentena-Mac/limpia-cache-*
+          test -f ~/Library/Caches/prueba-ci/relleno
